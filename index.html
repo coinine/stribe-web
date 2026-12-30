@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('stribe_theme');
+        if (s === 'light' || s === 'dark') {
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if (m) m.setAttribute('content', s);
+        }
+      } catch (e) {}
+    </script>
+    <title>Stribe — Rust 内部 App 分发平台 | Android · iOS · HarmonyOS</title>
+    <meta
+      name="description"
+      content="Stribe 是用 Rust 构建的开源自托管内部 App 分发平台：单一二进制、SQLite WAL、S3/OSS/COS 兼容存储，原生支持 Android、iOS、HarmonyOS NEXT OTA 与 MCP AI 协议。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

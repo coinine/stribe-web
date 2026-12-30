@@ -1,0 +1,526 @@
+@import "tailwindcss";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: var(--cobalt-tint);
+    color: var(--ink-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink-primary);
+    text-wrap: balance;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.22em;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.custom-scroll {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  inset-block-start: -4rem;
+  inset-inline-start: 1rem;
+  z-index: 60;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.375rem;
+  background-color: var(--cobalt);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 0.75rem;
+}
+
+/* ============================================================================
+ * Responsive Site Navigation (modern-web-guidance: navbar)
+ * Single semantic <nav> landmark: native popover on narrow, inline when wide.
+ * ============================================================================ */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background-color: var(--bg-surface);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  block-size: 3.75rem;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-header .menu-button {
+  anchor-name: --stribe-menu-btn;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.375rem;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.site-header .menu-button:hover {
+  background-color: var(--bg-subtle);
+}
+
+.site-header .site-menu {
+  position: fixed;
+  inset: auto;
+  /* Fallback offset for browsers without CSS anchor positioning */
+  inset-block-start: 4.1rem;
+  inset-block-start: anchor(--stribe-menu-btn bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(84dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 5rem);
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  list-style: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-panel);
+  overflow: auto;
+}
+
+@supports not selector(:popover-open) {
+  .site-header .site-menu[popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-header .site-menu[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.site-header .site-menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+.site-header .site-menu a:hover {
+  color: var(--ink-primary);
+  background-color: var(--bg-subtle);
+}
+
+.site-header .site-menu a[aria-current="page"] {
+  color: var(--ink-primary);
+  font-weight: 600;
+  background-color: var(--bg-subtle);
+}
+
+.site-header .site-menu a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  inset-block-end: 0.25rem;
+  border-block-end: 2px solid var(--brand-action);
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-wide .site-menu a {
+  padding: 0.4rem 0.7rem;
+}
+
+.site-header.is-wide .site-menu a[aria-current="page"] {
+  background-color: transparent;
+}
+
+.site-header.is-wide .site-menu a[aria-current="page"]::after {
+  inset-inline: 0.7rem;
+  inset-block-end: -0.2rem;
+}
+
+/* ============================================================================
+ * Accessible Tabs with Scroll Fade Affordance (modern-web-guidance: tabs)
+ * ============================================================================ */
+@property --tab-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --tab-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.stribe-tablist-scroller {
+  display: flex;
+  align-items: stretch;
+  gap: 0.125rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.25rem;
+  border-block-end: 1px solid var(--border-subtle);
+  --tab-fade-size: 2.25rem;
+  --tab-fade-dir: right;
+  --tab-fade-start-pos: 0;
+  --tab-fade-end-pos: 100%;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--tab-fade-dir), black, transparent) var(--tab-fade-start-pos) 0 / var(--tab-fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--tab-fade-dir), transparent, black) var(--tab-fade-end-pos) 0 / var(--tab-fade-end) 100% no-repeat no-clip;
+  animation: reveal-tab-fade-start linear both, hide-tab-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--tab-fade-size), calc(100% - var(--tab-fade-size)) 100%;
+}
+
+.stribe-tablist-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.stribe-tablist-scroller.more-start {
+  --tab-fade-start: var(--tab-fade-size);
+}
+
+.stribe-tablist-scroller.more-end {
+  --tab-fade-end: var(--tab-fade-size);
+}
+
+@keyframes reveal-tab-fade-start {
+  to {
+    --tab-fade-start: var(--tab-fade-size);
+  }
+}
+
+@keyframes hide-tab-fade-end {
+  from {
+    --tab-fade-end: var(--tab-fade-size);
+  }
+}
+
+.stribe-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stribe-tab:hover {
+  color: var(--ink-primary);
+}
+
+.stribe-tab[aria-selected="true"] {
+  color: var(--ink-primary);
+}
+
+.stribe-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  border-block-end: 2px solid var(--brand-action);
+}
+
+/* Panels sit cleanly with NO padding/border/background on the [role="tabpanel"] itself
+   so hidden="until-found" never renders an empty bordered strip. */
+.stribe-tabpanels {
+  display: grid;
+}
+
+.stribe-tabpanel {
+  grid-area: 1 / 1;
+}
+
+/* ============================================================================
+ * Responsive Data Tables (modern-web-guidance: responsive-table)
+ * Sticky headers + container-query stacked layout < 620px.
+ * ============================================================================ */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  background-color: var(--bg-surface);
+}
+
+.table-wrapper table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  text-align: start;
+}
+
+.table-wrapper caption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.table-wrapper thead th {
+  padding: 0.7rem 0.9rem;
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-block-end: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.table-wrapper tbody th,
+.table-wrapper tbody td {
+  padding: 0.75rem 0.9rem;
+  vertical-align: top;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.table-wrapper tbody tr:last-child th,
+.table-wrapper tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.table-wrapper tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.table-wrapper tbody tr:hover th,
+.table-wrapper tbody tr:hover td {
+  background-color: var(--bg-subtle);
+}
+
+@container (width < 620px) {
+  .table-wrapper {
+    border: 0;
+    background-color: transparent;
+  }
+
+  .table-wrapper table,
+  .table-wrapper thead,
+  .table-wrapper tbody,
+  .table-wrapper tr,
+  .table-wrapper th,
+  .table-wrapper td {
+    display: block;
+  }
+
+  .table-wrapper thead {
+    display: none;
+  }
+
+  .table-wrapper tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.5rem;
+    background-color: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .table-wrapper tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .table-wrapper tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: var(--bg-subtle);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .table-wrapper tbody td {
+    display: grid;
+    grid-template-columns: minmax(7rem, 34%) 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .table-wrapper tbody td::before {
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .table-wrapper tbody td:nth-child(2)::before {
+    content: var(--label-2);
+  }
+  .table-wrapper tbody td:nth-child(3)::before {
+    content: var(--label-3);
+  }
+  .table-wrapper tbody td:nth-child(4)::before {
+    content: var(--label-4);
+  }
+  .table-wrapper tbody td:nth-child(5)::before {
+    content: var(--label-5);
+  }
+}
+
+/* Authored subtle panel transition on inspector swap (single purposeful motion) */
+@keyframes inspector-settle {
+  from {
+    opacity: 0.65;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.inspector-frame {
+  animation: inspector-settle 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .inspector-frame {
+    animation: none;
+  }
+}
+
+/* Forced colors safety */
+@media (forced-colors: active) {
+  .stribe-tab[aria-selected="true"]::after,
+  .site-header .site-menu a[aria-current="page"]::after {
+    border-color: Highlight;
+  }
+}
