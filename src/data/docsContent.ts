@@ -132,6 +132,25 @@ curl -s http://127.0.0.1:8080/readyz`,
     }
 }`,
       },
+      { type: 'h2', id: 'subpath', zh: '二级目录部署（可选）', en: 'Subpath Deployment (Optional)' },
+      {
+        type: 'p',
+        zh: '只需将 STRIBE_PUBLIC_URL 设为带前缀的地址（例如 https://example.com/stribe），同一个二进制会自动挂载所有路由、限定 Cookie Path、注入前端 <base href> 并重写 OTA 清单地址，无需重新编译前端。反向代理保持路径原样透传即可：',
+        en: 'Set STRIBE_PUBLIC_URL to a subpath (e.g. https://example.com/stribe). The same binary automatically mounts routes, scopes cookie paths, injects frontend <base href>, and rewrites OTA manifests without rebuilding. Forward the prefix untouched from your proxy:',
+      },
+      {
+        type: 'code',
+        label: 'nginx-subpath.conf',
+        language: 'nginx',
+        code: `location /stribe/ {
+    # 注意不要在末尾加 "/" 剥离前缀，Stribe 会直接按 STRIBE_PUBLIC_URL 路由
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}`,
+      },
       { type: 'h2', id: 'ops-cli', zh: '健康检查与 CLI 子命令', en: 'Health Probes & CLI Subcommands' },
       {
         type: 'table',
@@ -196,8 +215,8 @@ curl -s http://127.0.0.1:8080/readyz`,
             { zh: 'STRIBE_PUBLIC_URL', en: 'STRIBE_PUBLIC_URL', mono: true },
             { zh: 'https://apps.example.com', en: 'https://apps.example.com', mono: true },
             {
-              zh: '对外访问根 URL，用于生成短链、OTA 清单与默认 CORS/CSRF 源（生产需 HTTPS）',
-              en: 'Public base URL used for short links, OTA manifests, and default CSRF origin (HTTPS in prod)',
+              zh: '对外访问根 URL（支持根域名或 /stribe 二级目录），用于生成分发链接、OTA 清单、Cookie Path 与默认 CSRF 源',
+              en: 'Public base URL (root domain or subpath like /stribe) driving download URLs, OTA manifests, cookie Path, and default CSRF origin',
             },
           ],
           [
@@ -429,9 +448,9 @@ curl -s http://127.0.0.1:8080/readyz`,
     titleZh: '三端解析与 HTTPS OTA 分发指南',
     titleEn: 'Android, iOS & HarmonyOS NEXT HTTPS OTA Guide',
     summaryZh:
-      '单一 App 下同时托管 Android、iOS 与 HarmonyOS 构建，访问同一个短链接即可自动识别终端系统、引导微信/钉钉/飞书内置浏览器跳转并触发原生 OTA 安装。',
+      '单一 App 下同时托管 Android、iOS 与 HarmonyOS 构建，访问同一个 /d/{slug} 下载地址即可自动识别终端系统、引导微信/钉钉/飞书内置浏览器跳转并触发原生 OTA 安装。',
     summaryEn:
-      'Host Android, iOS, and HarmonyOS NEXT builds side by side under one App and one short link, with OS detection, in-app WebView guidance, and native OTA manifest generation.',
+      'Host Android, iOS, and HarmonyOS NEXT builds side by side under one App and one /d/{slug} URL, with OS detection, in-app WebView guidance, and native OTA manifest generation.',
     blocks: [
       { type: 'h2', id: 'ios-ota', zh: 'iOS 企业与 Ad-Hoc OTA（itms-services://）', en: 'iOS Enterprise & Ad-Hoc OTA (itms-services://)' },
       {
@@ -486,8 +505,8 @@ curl -s http://127.0.0.1:8080/readyz`,
       { type: 'h2', id: 'android-webview', zh: 'Android 解析与微信/钉钉/飞书内置浏览器引导', en: 'Android AXML Parsing & In-App WebView Guidance' },
       {
         type: 'p',
-        zh: 'Android .apk 直接通过纯 Rust 解析二进制 AndroidManifest.xml（支持 UTF-8 与 UTF-16LE 字符串池与资源映射）并扫描 lib/<abi>/ 目录提取 CPU 架构列表。公开下载页 /s/:code 与 /d/:slug 会自动检测 WeChat、DingTalk、Feishu 与 QQ WebView，提示测试人员点击右上角菜单使用系统浏览器或 Safari 打开。',
-        en: 'Android .apk packages are parsed in pure Rust via binary AndroidManifest.xml (UTF-8 & UTF-16LE string pools) plus lib/<abi>/ ABI scanning. Public download pages (/s/:code, /d/:slug) detect WeChat, DingTalk, Feishu, and QQ WebViews and display clear instructions to open in Safari or the system browser.',
+        zh: 'Android .apk 直接通过纯 Rust 解析二进制 AndroidManifest.xml（支持 UTF-8 与 UTF-16LE 字符串池与资源映射）并扫描 lib/<abi>/ 目录提取 CPU 架构列表。公开下载页 /d/:slug（支持 ?channel=&platform=&release= 参数筛选）会自动检测 WeChat、DingTalk、Feishu 与 QQ WebView，提示测试人员点击右上角菜单使用系统浏览器或 Safari 打开。',
+        en: 'Android .apk packages are parsed in pure Rust via binary AndroidManifest.xml (UTF-8 & UTF-16LE string pools) plus lib/<abi>/ ABI scanning. Public download pages (/d/:slug, with optional ?channel=&platform=&release= filters) detect WeChat, DingTalk, Feishu, and QQ WebViews and display clear instructions to open in Safari or the system browser.',
       },
     ],
   },
@@ -544,7 +563,7 @@ curl -s http://127.0.0.1:8080/readyz`,
           ],
           [
             { zh: 'GET/POST /api/v1/apps', en: 'GET/POST /api/v1/apps', mono: true },
-            { zh: '列出可访问应用或创建新应用（自动建默认渠道与短链）', en: 'List accessible apps or create an app with default channel & short link' },
+            { zh: '列出可访问应用或创建新应用（自动建默认 release / beta 渠道）', en: 'List accessible apps or create an app with default release & beta channels' },
           ],
           [
             { zh: 'POST /api/v1/apps/:slug/releases', en: 'POST /api/v1/apps/:slug/releases', mono: true },
@@ -559,8 +578,8 @@ curl -s http://127.0.0.1:8080/readyz`,
             { zh: '编辑更新日志、启停构建或删除构建并清理对象存储', en: 'Edit changelog, toggle enabled flag, or delete artifact' },
           ],
           [
-            { zh: 'POST /api/v1/short-links', en: 'POST /api/v1/short-links', mono: true },
-            { zh: '创建指向 app / channel / release 与可选 platform_filter / password 的短链', en: 'Create /s/{code} short links with optional platform_filter & password' },
+            { zh: 'GET /api/v1/public/apps/:slug', en: 'GET /api/v1/public/apps/:slug', mono: true },
+            { zh: '公开下载页数据，支持可选 ?channel=&platform=&release= 筛选', en: 'Public download payload supporting optional ?channel=&platform=&release= filters' },
           ],
           [
             { zh: 'GET /api/v1/openapi.json', en: 'GET /api/v1/openapi.json', mono: true },
@@ -612,7 +631,7 @@ end`,
     summaryZh:
       'stribe-mcp 原生实现 Model Context Protocol（JSON-RPC 2.0，协议版本 2025-03-26 / 2024-11-05），支持 Streamable HTTP（POST /mcp）与 stdio（stribe mcp），让 Cursor、Claude Desktop 与 Codex 直接查询构建、生成安装链接并整理发版通告。',
     summaryEn:
-      'stribe-mcp implements the Model Context Protocol over Streamable HTTP (POST /mcp) and stdio (stribe mcp), letting Cursor, Claude Desktop, and Codex inspect releases, manage short links, and draft QA release messages securely.',
+      'stribe-mcp implements the Model Context Protocol over Streamable HTTP (POST /mcp) and stdio (stribe mcp), letting Cursor, Claude Desktop, and Codex inspect releases, fetch install URLs, and draft QA release messages securely.',
     blocks: [
       { type: 'h2', id: 'mcp-config', zh: '客户端配置（Cursor / Claude / Codex）', en: 'Client Configuration (Cursor / Claude / Codex)' },
       {
@@ -626,11 +645,11 @@ end`,
         language: 'json',
         code: MCP_CLIENT_CONFIG_JSON,
       },
-      { type: 'h2', id: 'mcp-tools', zh: '15 个内置 MCP 工具', en: 'All 15 Built-in MCP Tools' },
+      { type: 'h2', id: 'mcp-tools', zh: '12 个内置 MCP 工具', en: 'All 12 Built-in MCP Tools' },
       {
         type: 'table',
-        captionZh: 'Stribe 15 个 MCP 工具完整清单',
-        captionEn: 'Complete list of 15 Stribe MCP tools',
+        captionZh: 'Stribe 12 个 MCP 工具完整清单',
+        captionEn: 'Complete list of 12 Stribe MCP tools',
         headers: [
           { zh: '工具名称', en: 'Tool Name' },
           { zh: '所需 Scope', en: 'Required Scope' },
@@ -658,7 +677,7 @@ end`,
           ],
           [
             { zh: 'Resource: stribe://apps', en: 'Resource: stribe://apps', mono: true },
-            { zh: '当前凭证有权访问的全部应用清单', en: 'Index of all accessible apps and primary short links' },
+            { zh: '当前凭证有权访问的全部应用清单与 /d/{slug} 下载页', en: 'Index of all accessible apps and /d/{slug} download URLs' },
           ],
           [
             { zh: 'Resource Template: stribe://apps/{slug}', en: 'Resource Template: stribe://apps/{slug}', mono: true },
@@ -699,11 +718,11 @@ end`,
         items: [
           {
             zh: 'Argon2id 密码哈希：所有用户密码与应用下载密码均以 Argon2id 存储，永不明文落盘或出现在序列化输出中。',
-            en: 'Argon2id Hashing: User passwords and app/short-link download passwords are stored strictly as Argon2id hashes.',
+            en: 'Argon2id Hashing: User passwords and app download passwords are stored strictly as Argon2id hashes.',
           },
           {
-            zh: '不透明会话 Cookie（stbs_...）：登录签发 HttpOnly; SameSite=Lax; Path=/ Cookie，数据库仅存 SHA-256 哈希，支持 24 小时滑动续期或 30 天「记住我」，并可在账户页随时吊销单个会话。',
-            en: 'Opaque Sessions (stbs_...): Issued via HttpOnly; SameSite=Lax cookies with SHA-256 hashes stored in SQLite (24h sliding or 30d remember-me) and instant per-session revocation.',
+            zh: '不透明会话 Cookie（stbs_...）：登录签发 HttpOnly; SameSite=Lax Cookie（Path 自动适配根路径 / 或二级目录前缀），数据库仅存 SHA-256 哈希，支持 24 小时滑动续期或 30 天「记住我」，并可在账户页随时吊销单个会话。',
+            en: 'Opaque Sessions (stbs_...): Issued via HttpOnly; SameSite=Lax cookies (Path scoped to / or configured subpath) with SHA-256 hashes stored in SQLite (24h sliding or 30d remember-me) and instant per-session revocation.',
           },
           {
             zh: 'CSRF 源校验：浏览器发起的所有状态变更请求均校验 Origin / Sec-Fetch-Site 是否匹配 STRIBE_ALLOWED_ORIGINS（默认 STRIBE_PUBLIC_URL）。',
@@ -727,7 +746,7 @@ end`,
           ],
           [
             { zh: 'Global: maintainer', en: 'Global: maintainer', mono: true },
-            { zh: '可创建新应用并管理自己创建或被授权的应用版本与短链', en: 'Can create apps and manage builds/short links on owned or assigned apps' },
+            { zh: '可创建新应用并管理自己创建或被授权的应用版本与渠道', en: 'Can create apps and manage builds and channels on owned or assigned apps' },
           ],
           [
             { zh: 'Global: viewer', en: 'Global: viewer', mono: true },
@@ -735,11 +754,11 @@ end`,
           ],
           [
             { zh: 'App: owner', en: 'App: owner', mono: true },
-            { zh: '管理该应用设置、渠道、版本、短链以及增删应用成员', en: 'Manage app settings, channels, releases, short links, and app members' },
+            { zh: '管理该应用设置、渠道、版本以及增删应用成员', en: 'Manage app settings, channels, releases, and app members' },
           ],
           [
             { zh: 'App: maintainer', en: 'App: maintainer', mono: true },
-            { zh: '上传/编辑/删除版本、管理渠道与短链，不可修改成员权限', en: 'Upload/manage releases, channels, and short links; cannot edit members' },
+            { zh: '上传/编辑/删除版本与管理渠道，不可修改成员权限', en: 'Upload/manage releases and channels; cannot edit members' },
           ],
           [
             { zh: 'App: viewer', en: 'App: viewer', mono: true },
@@ -750,13 +769,13 @@ end`,
       { type: 'h2', id: 'token-scopes', zh: 'Scoped API Token（stb_...）', en: 'Scoped Personal Access Tokens (stb_...)' },
       {
         type: 'p',
-        zh: 'API Token 仅在创建瞬间返回一次明文，服务端仅保存 12 字符前缀与 SHA-256 哈希。除了 7 种细粒度权限外，还可通过 app_ids 将 CI/CD 凭证锁定到指定的一或多个应用。',
+        zh: 'API Token 仅在创建瞬间返回一次明文，服务端仅保存 12 字符前缀与 SHA-256 哈希。除了 6 种细粒度权限外，还可通过 app_ids 将 CI/CD 凭证锁定到指定的一或多个应用。',
         en: 'Personal Access Tokens reveal plaintext once on creation; only the 12-char prefix and SHA-256 hash persist in SQLite. Tokens enforce both explicit scopes and an optional app_ids allowlist.',
       },
       {
         type: 'table',
-        captionZh: 'API Token 7 项细粒度作用域',
-        captionEn: 'Seven fine-grained API token scopes',
+        captionZh: 'API Token 6 项细粒度作用域',
+        captionEn: 'Six fine-grained API token scopes',
         headers: [
           { zh: 'Scope', en: 'Scope' },
           { zh: '典型使用场景', en: 'Typical Usage' },
@@ -764,7 +783,7 @@ end`,
         rows: [
           [
             { zh: 'apps:read', en: 'apps:read', mono: true },
-            { zh: '读取应用、渠道与短链清单', en: 'Read apps, channels, and short links' },
+            { zh: '读取应用与渠道清单', en: 'Read apps and channels' },
           ],
           [
             { zh: 'apps:write', en: 'apps:write', mono: true },
@@ -779,10 +798,6 @@ end`,
             { zh: 'CI/CD 流水线上传安装包、修改日志或删除构建', en: 'CI/CD package uploads, changelog updates, and deletion' },
           ],
           [
-            { zh: 'shortlinks:write', en: 'shortlinks:write', mono: true },
-            { zh: '自动化创建、启停或删除 /s/{code} 短链接', en: 'Create, toggle, or delete /s/{code} short links' },
-          ],
-          [
             { zh: 'mcp', en: 'mcp', mono: true },
             { zh: '授权访问 POST /mcp（须与对应读/写 Scope 组合生效）', en: 'Allow calling POST /mcp (combined with required data scopes)' },
           ],
@@ -795,8 +810,8 @@ end`,
       { type: 'h2', id: 'visibility', zh: '下载页可见性与密码保护', en: 'Download Visibility & Password Unlock' },
       {
         type: 'p',
-        zh: '每个应用可独立配置 public_link（持链接可下载）、password（输入独立下载密码通过 POST /api/v1/public/unlock 解锁）或 private（仅已登录且有权限的内部成员可下载）。短链接也支持单独设置密码与过期时间。',
-        en: 'Each app selects public_link (open to link holders), password (unlocked via POST /api/v1/public/unlock), or private (signed-in authorized members only). Individual short links can also add their own password and expiration timestamp.',
+        zh: '每个应用可独立配置 public_link（持链接可下载）、password（输入独立下载密码通过 POST /api/v1/public/unlock 解锁）或 private（仅已登录且有权限的内部成员可下载）。',
+        en: 'Each app selects public_link (open to link holders), password (unlocked via POST /api/v1/public/unlock), or private (signed-in authorized members only).',
       },
     ],
   },

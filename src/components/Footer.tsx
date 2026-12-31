@@ -78,7 +78,7 @@ export function Footer({ onNavigate, themePref, systemTheme, onThemeChange }: Fo
                   <a
                     href={routeHref({ page: 'docs', slug: doc.slug })}
                     onClick={(e) => handleLink(e, { page: 'docs', slug: doc.slug })}
-                    className="text-[var(--ink-secondary)] no-underline hover:text-[var(--cobalt)] hover:underline"
+                    className="text-[var(--ink-secondary)] no-underline hover:text-[var(--accent)] hover:underline"
                   >
                     {t(doc.navLabelZh, doc.navLabelEn)}
                   </a>
@@ -99,7 +99,7 @@ export function Footer({ onNavigate, themePref, systemTheme, onThemeChange }: Fo
                     href="https://github.com/coinine/stribe"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[var(--cobalt)] no-underline hover:underline"
+                    className="font-mono text-[var(--accent)] no-underline hover:underline"
                   >
                     github.com/coinine/stribe
                   </a>
@@ -109,7 +109,7 @@ export function Footer({ onNavigate, themePref, systemTheme, onThemeChange }: Fo
                     href="https://github.com/coinine/stribe-web"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[var(--cobalt)] no-underline hover:underline"
+                    className="font-mono text-[var(--accent)] no-underline hover:underline"
                   >
                     github.com/coinine/stribe-web
                   </a>
@@ -137,7 +137,7 @@ export function Footer({ onNavigate, themePref, systemTheme, onThemeChange }: Fo
                       onClick={() => onThemeChange(opt.value)}
                       className={`inline-flex cursor-pointer items-center gap-1.5 rounded border px-2 py-1 text-[11px] font-medium transition-colors ${
                         selected
-                          ? 'border-[var(--cobalt-border)] bg-[var(--cobalt-tint)] text-[var(--cobalt)]'
+                          ? 'border-[var(--accent-border)] bg-[var(--accent-tint)] text-[var(--accent)]'
                           : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                       }`}
                     >

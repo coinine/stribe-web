@@ -3,11 +3,10 @@ import type { SVGProps } from 'react';
 export function StribeMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" {...props}>
-      <rect width="32" height="32" rx="7" fill="var(--brand-mark)" />
-      <path d="M8 9.5h16l-3 4H8v-4Z" fill="#ffffff" />
-      <path d="M8 15h12.5l-2.5 3.5H8V15Z" fill="#ffffff" fillOpacity="0.88" />
-      <path d="M8 20.5h9l-2 3H8v-3Z" fill="#ffffff" fillOpacity="0.72" />
-      <rect x="21" y="19.5" width="3.5" height="4" rx="0.75" fill="#ffffff" />
+      <rect width="32" height="32" rx="7" fill="#072f40" />
+      <path d="M8.5 10.5H23.5L19.75 14.25H8.5V10.5Z" fill="#7cdaff" />
+      <path d="M8.5 16H21L17.25 19.75H8.5V16Z" fill="#38c2eb" />
+      <path d="M8.5 21.5H16.5L13.5 24.5H8.5V21.5Z" fill="#0d97bf" />
     </svg>
   );
 }
@@ -81,7 +80,7 @@ export function GitHubGlyph(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Deterministic crisp vector QR specimen representing https://apps.example.com/s/acme */
+/** Deterministic crisp vector QR specimen representing https://apps.example.com/d/acme */
 const QR_MATRIX: readonly string[] = [
   '111111101011001111111',
   '100000100110101000001',
@@ -119,7 +118,7 @@ export function SpecimenQrSvg({ className, label }: { className?: string; label:
       {QR_MATRIX.map((row, y) =>
         row.split('').map((cell, x) =>
           cell === '1' ? (
-            <rect key={`${x}-${y}`} x={x + 1} y={y + 1} width="1" height="1" fill="#0f172a" />
+            <rect key={`${x}-${y}`} x={x + 1} y={y + 1} width="1" height="1" fill="#0b1c26" />
           ) : null,
         ),
       )}

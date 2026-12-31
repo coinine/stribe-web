@@ -1,5 +1,5 @@
 /*
- * Stribe Design Tokens — Cloudflare-engineering precision × Cove base-rhea OKLCH.
+ * Stribe Design Tokens — Unified Sky-Cyan-Teal Precision (#7cdaff ramp).
  * Follows modern-web-guidance dark-mode, dark-mode-toggle, and scrollbar rules.
  */
 
@@ -13,101 +13,101 @@
     color-scheme: light;
   }
 
-  /* Raw light / dark color primitives */
-  --bg-canvas-light: oklch(0.978 0.004 248);
-  --bg-canvas-dark: oklch(0.165 0.015 256);
+  /* Raw light / dark sky-tinted neutral primitives */
+  --bg-canvas-light: #f4f8fa;
+  --bg-canvas-dark: #081117;
 
-  --bg-surface-light: oklch(1 0 0);
-  --bg-surface-dark: oklch(0.205 0.018 256);
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #0e1a22;
 
-  --bg-subtle-light: oklch(0.955 0.007 248);
-  --bg-subtle-dark: oklch(0.24 0.02 256);
+  --bg-subtle-light: #e6eff4;
+  --bg-subtle-dark: #14242f;
 
-  --bg-code-light: oklch(0.964 0.006 248);
-  --bg-code-dark: oklch(0.175 0.017 256);
+  --bg-code-light: #eff5f8;
+  --bg-code-dark: #0b151c;
 
-  --border-subtle-light: oklch(0.895 0.011 248);
-  --border-subtle-dark: oklch(0.32 0.018 256);
+  --border-subtle-light: #d8e4ec;
+  --border-subtle-dark: rgba(124, 218, 255, 0.14);
 
-  --border-strong-light: oklch(0.81 0.016 248);
-  --border-strong-dark: oklch(0.42 0.022 256);
+  --border-strong-light: #b7cbd8;
+  --border-strong-dark: rgba(124, 218, 255, 0.26);
 
-  --ink-primary-light: oklch(0.205 0.028 258);
-  --ink-primary-dark: oklch(0.955 0.008 248);
+  --ink-primary-light: #0b1c26;
+  --ink-primary-dark: #edf7fb;
 
-  --ink-secondary-light: oklch(0.41 0.024 256);
-  --ink-secondary-dark: oklch(0.76 0.018 252);
+  --ink-secondary-light: #3a5261;
+  --ink-secondary-dark: #a4c1d1;
 
-  --ink-muted-light: oklch(0.48 0.022 256);
-  --ink-muted-dark: oklch(0.67 0.018 252);
+  --ink-muted-light: #4e6776;
+  --ink-muted-dark: #84a5b8;
 
-  /* Brand: Stribe Signal Orange */
-  --brand-mark-light: #d94e14;
-  --brand-mark-dark: #f97316;
+  /* Unified Brand: Sky-Cyan-Teal (#7cdaff ramp, WCAG AA verified) */
+  --brand-mark-light: #0e9bc4;
+  --brand-mark-dark: #7cdaff;
 
-  --brand-action-light: #c8440e;
-  --brand-action-dark: #f97316;
+  --brand-action-light: #03779e;
+  --brand-action-dark: #55cef5;
 
-  --brand-action-hover-light: #ae390a;
-  --brand-action-hover-dark: #fb923c;
+  --brand-action-hover-light: #026282;
+  --brand-action-hover-dark: #7cdaff;
 
   --brand-action-ink-light: #ffffff;
-  --brand-action-ink-dark: #0b0e14;
+  --brand-action-ink-dark: #061c26;
 
-  --brand-text-light: #b53b09;
-  --brand-text-dark: #fb923c;
+  --brand-text-light: #026d91;
+  --brand-text-dark: #7cdaff;
 
-  --brand-tint-light: oklch(0.96 0.024 40);
-  --brand-tint-dark: oklch(0.255 0.052 40);
+  --brand-tint-light: #e5f6fd;
+  --brand-tint-dark: rgba(124, 218, 255, 0.13);
 
-  --brand-border-light: oklch(0.84 0.07 40);
-  --brand-border-dark: oklch(0.46 0.1 40);
+  --brand-border-light: #9ad8f0;
+  --brand-border-dark: rgba(124, 218, 255, 0.32);
 
-  /* Technical Accent: Precision Cobalt */
-  --cobalt-light: #0051c3;
-  --cobalt-dark: #60a5fa;
+  /* Technical Accent: unified with the same Sky-Cyan-Teal ramp */
+  --accent-light: #027296;
+  --accent-dark: #7cdaff;
 
-  --cobalt-hover-light: #003d96;
-  --cobalt-hover-dark: #93c5fd;
+  --accent-hover-light: #025b78;
+  --accent-hover-dark: #a3e6ff;
 
-  --cobalt-tint-light: oklch(0.958 0.02 252);
-  --cobalt-tint-dark: oklch(0.255 0.055 252);
+  --accent-tint-light: #e5f6fd;
+  --accent-tint-dark: rgba(124, 218, 255, 0.13);
 
-  --cobalt-border-light: oklch(0.83 0.065 252);
-  --cobalt-border-dark: oklch(0.45 0.105 252);
+  --accent-border-light: #9ad8f0;
+  --accent-border-dark: rgba(124, 218, 255, 0.32);
 
   /* Status & Code tokens */
-  --status-ok-light: #106a3f;
+  --status-ok-light: #0f7645;
   --status-ok-dark: #4ade80;
 
-  --status-ok-tint-light: oklch(0.955 0.025 152);
-  --status-ok-tint-dark: oklch(0.24 0.048 152);
+  --status-ok-tint-light: #ebfbf3;
+  --status-ok-tint-dark: rgba(74, 222, 128, 0.13);
 
-  --status-ok-border-light: oklch(0.83 0.06 152);
-  --status-ok-border-dark: oklch(0.42 0.085 152);
+  --status-ok-border-light: #9eddbb;
+  --status-ok-border-dark: rgba(74, 222, 128, 0.32);
 
-  --code-key-light: #0051c3;
-  --code-key-dark: #7dd3fc;
+  --code-key-light: #026d91;
+  --code-key-dark: #7cdaff;
 
-  --code-str-light: #106a3f;
+  --code-str-light: #0f7645;
   --code-str-dark: #86efac;
 
-  --code-num-light: #b53b09;
-  --code-num-dark: #fdba74;
+  --code-num-light: #0369a1;
+  --code-num-dark: #bae6fd;
 
-  --code-comment-light: #556275;
-  --code-comment-dark: #8c9db5;
+  --code-comment-light: #4e6776;
+  --code-comment-dark: #84a5b8;
 
   /* Scrollbar colors (>= 3:1 thumb contrast against track and canvas) */
-  --scrollbar-track-light: #edf1f6;
-  --scrollbar-track-dark: #131823;
+  --scrollbar-track-light: #edf3f6;
+  --scrollbar-track-dark: #0b151c;
 
-  --scrollbar-thumb-light: #7c8aa0;
-  --scrollbar-thumb-dark: #62728b;
+  --scrollbar-thumb-light: #7c98a8;
+  --scrollbar-thumb-dark: #436578;
 
   /* Subtle elevation shadows (offset + soft blur, never zero-offset halo) */
-  --shadow-panel-light: 0 1px 2px oklch(0.2 0.02 258 / 0.05), 0 8px 24px -12px oklch(0.2 0.02 258 / 0.08);
-  --shadow-panel-dark: 0 1px 2px oklch(0 0 0 / 0.35), 0 12px 28px -12px oklch(0 0 0 / 0.55);
+  --shadow-panel-light: 0 1px 2px rgba(11, 28, 38, 0.05), 0 8px 24px -12px rgba(11, 28, 38, 0.1);
+  --shadow-panel-dark: 0 1px 2px rgba(0, 0, 0, 0.38), 0 12px 28px -12px rgba(0, 0, 0, 0.58);
 
   /* Fallback default values (light) for browsers without light-dark() */
   --bg-canvas: var(--bg-canvas-light);
@@ -126,10 +126,10 @@
   --brand-text: var(--brand-text-light);
   --brand-tint: var(--brand-tint-light);
   --brand-border: var(--brand-border-light);
-  --cobalt: var(--cobalt-light);
-  --cobalt-hover: var(--cobalt-hover-light);
-  --cobalt-tint: var(--cobalt-tint-light);
-  --cobalt-border: var(--cobalt-border-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-tint: var(--accent-tint-light);
+  --accent-border: var(--accent-border-light);
   --status-ok: var(--status-ok-light);
   --status-ok-tint: var(--status-ok-tint-light);
   --status-ok-border: var(--status-ok-border-light);
@@ -159,10 +159,10 @@
     --brand-text: var(--brand-text-dark);
     --brand-tint: var(--brand-tint-dark);
     --brand-border: var(--brand-border-dark);
-    --cobalt: var(--cobalt-dark);
-    --cobalt-hover: var(--cobalt-hover-dark);
-    --cobalt-tint: var(--cobalt-tint-dark);
-    --cobalt-border: var(--cobalt-border-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-tint: var(--accent-tint-dark);
+    --accent-border: var(--accent-border-dark);
     --status-ok: var(--status-ok-dark);
     --status-ok-tint: var(--status-ok-tint-dark);
     --status-ok-border: var(--status-ok-border-dark);
@@ -193,10 +193,10 @@
     --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
     --brand-tint: light-dark(var(--brand-tint-light), var(--brand-tint-dark));
     --brand-border: light-dark(var(--brand-border-light), var(--brand-border-dark));
-    --cobalt: light-dark(var(--cobalt-light), var(--cobalt-dark));
-    --cobalt-hover: light-dark(var(--cobalt-hover-light), var(--cobalt-hover-dark));
-    --cobalt-tint: light-dark(var(--cobalt-tint-light), var(--cobalt-tint-dark));
-    --cobalt-border: light-dark(var(--cobalt-border-light), var(--cobalt-border-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-tint: light-dark(var(--accent-tint-light), var(--accent-tint-dark));
+    --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
     --status-ok: light-dark(var(--status-ok-light), var(--status-ok-dark));
     --status-ok-tint: light-dark(var(--status-ok-tint-light), var(--status-ok-tint-dark));
     --status-ok-border: light-dark(var(--status-ok-border-light), var(--status-ok-border-dark));
@@ -224,7 +224,7 @@
 
   /* Browser surface theming */
   accent-color: var(--brand-action);
-  caret-color: var(--cobalt);
+  caret-color: var(--accent);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: thin;
 }

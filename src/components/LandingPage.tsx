@@ -228,7 +228,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
     },
     {
       id: 'tools',
-      label: t('15 个 MCP 工具', '15 MCP Tools'),
+      label: t('12 个 MCP 工具', '12 MCP Tools'),
       content: (
         <div className="pt-4">
           <div className="custom-scroll max-h-72 overflow-y-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
@@ -246,7 +246,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                       {t(tool.desc.zh, tool.desc.en)}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--cobalt)]">
+                  <span className="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--accent)]">
                     {tool.scope}
                   </span>
                 </li>
@@ -273,8 +273,8 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
             <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--ink-secondary)]">
               {t(
-                '用 Rust 构建的开源自托管分发平台。以单一二进制与 SQLite WAL 承载全部历史版本，直连阿里云 OSS、腾讯云 COS、MinIO 与 R2，在一个应用与短链接下原生交付 Android、iOS 与 HarmonyOS NEXT，同时为 CI/CD 与 AI Agent 提供 REST API 与 MCP 服务。',
-                'An open-source, self-hosted distribution server written in Rust. One binary backed by SQLite WAL and S3-compatible object storage (Aliyun OSS, Tencent COS, MinIO, R2, AWS S3) serving Android, iOS, and HarmonyOS NEXT under one App and short link — with REST API v1 and native MCP built in.',
+                '用 Rust 构建的开源自托管分发平台。以单一二进制与 SQLite WAL 承载全部历史版本，直连阿里云 OSS、腾讯云 COS、MinIO 与 R2，支持根域名或二级目录部署，在统一入口 /d/{slug} 下原生交付 Android、iOS 与 HarmonyOS NEXT，同时为 CI/CD 与 AI Agent 提供 REST API 与 MCP 服务。',
+                'An open-source, self-hosted distribution server written in Rust. One binary backed by SQLite WAL and S3-compatible object storage (Aliyun OSS, Tencent COS, MinIO, R2, AWS S3) supporting root or subpath deployments, serving Android, iOS, and HarmonyOS NEXT at /d/{slug} — with REST API v1 and native MCP built in.',
               )}
             </p>
 
@@ -405,7 +405,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
               <li className="p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--cobalt)]">
+                  <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent)]">
                     <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>stribe-parser</span>
                   </span>
@@ -442,8 +442,8 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 </div>
                 <p className="m-0 mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
                   {t(
-                    '4. 统一 RBAC Policy 鉴权，驱动短链下载页、OTA 清单渲染与 15 个 MCP 工具。',
-                    '4. Shared RBAC Policy engine powering short links, OTA manifests, and 15 MCP tools.',
+                    '4. 统一 RBAC Policy 鉴权，驱动 /d/{slug} 下载页、OTA 清单渲染与 12 个 MCP 工具。',
+                    '4. Shared RBAC Policy engine powering /d/{slug} download pages, OTA manifests, and 12 MCP tools.',
                   )}
                 </p>
               </li>
@@ -479,7 +479,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-[68ch]">
               <h2 className="m-0 text-2xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[1.875rem]">
-                {t('单一应用、一条短链，原生覆盖三大移动生态', 'One App, One Short Link, Three Mobile Platforms')}
+                {t('单一应用、统一入口，原生覆盖三大移动生态', 'One App, One URL, Three Mobile Platforms')}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
                 {t(
@@ -491,7 +491,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             <a
               href={routeHref({ page: 'docs', slug: 'ota' })}
               onClick={(e) => handleDocLink(e, { page: 'docs', slug: 'ota' })}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--cobalt)] no-underline hover:text-[var(--cobalt-hover)] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] no-underline hover:text-[var(--accent-hover)] hover:underline"
             >
               <span>{t('阅读完整 HTTPS OTA 指南', 'Read full HTTPS OTA guide')}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -557,7 +557,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
               <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-3">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                  <span className="rounded border border-[var(--cobalt-border)] bg-[var(--cobalt-tint)] px-2 py-0.5 text-[var(--cobalt)]">
+                  <span className="rounded border border-[var(--accent-border)] bg-[var(--accent-tint)] px-2 py-0.5 text-[var(--accent)]">
                     url_style={selectedProvider.urlStyle}
                   </span>
                   <span className="rounded border border-[var(--status-ok-border)] bg-[var(--status-ok-tint)] px-2 py-0.5 text-[var(--status-ok)]">
@@ -578,7 +578,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               <a
                 href={routeHref({ page: 'docs', slug: 'storage' })}
                 onClick={(e) => handleDocLink(e, { page: 'docs', slug: 'storage' })}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--cobalt)] no-underline hover:text-[var(--cobalt-hover)] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] no-underline hover:text-[var(--accent-hover)] hover:underline"
               >
                 <span>{t('查看存储架构与环境变量详情', 'View storage architecture & full .env reference')}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -607,8 +607,8 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
               {t(
-                '同一套细粒度作用域 API Token（stb_...）同时守护 REST 上传接口与原生 MCP 服务端。流水线用一行 curl 发布构建，研发与测试团队直接通过 Cursor、Claude 或 Codex 检索版本、创建短链并生成发版通知。',
-                'Scoped Personal Access Tokens (stb_...) govern both REST v1 uploads and the native MCP server. Pipelines push builds with a single curl command, while engineers query releases and generate QA distribution links straight from Cursor, Claude, or Codex.',
+                '同一套细粒度作用域 API Token（stb_...）同时守护 REST 上传接口与原生 MCP 服务端。流水线用一行 curl 发布构建，研发与测试团队直接通过 Cursor、Claude 或 Codex 检索版本并生成发版通知。',
+                'Scoped Personal Access Tokens (stb_...) govern both REST v1 uploads and the native MCP server. Pipelines push builds with a single curl command, while engineers query releases and generate QA distribution announcements straight from Cursor, Claude, or Codex.',
               )}
             </p>
           </div>
@@ -625,7 +625,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
               <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-primary)]">
-                  <KeyRound className="h-3.5 w-3.5 text-[var(--cobalt)]" aria-hidden="true" />
+                  <KeyRound className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                   <span>{t('细粒度 Token Scope 与可选应用白名单', 'Scoped Token Permissions + Optional App Allowlist')}</span>
                 </div>
                 <div className="mt-2.5 flex flex-wrap gap-1.5 font-mono text-[11px]">
@@ -634,7 +634,6 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                     'apps:write',
                     'releases:read',
                     'releases:write',
-                    'shortlinks:write',
                     'mcp',
                     'admin',
                   ].map((scope) => (
@@ -650,14 +649,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   <a
                     href={routeHref({ page: 'docs', slug: 'api' })}
                     onClick={(e) => handleDocLink(e, { page: 'docs', slug: 'api' })}
-                    className="font-medium text-[var(--cobalt)] no-underline hover:underline"
+                    className="font-medium text-[var(--accent)] no-underline hover:underline"
                   >
                     {t('REST API & GitHub Actions / Fastlane ->', 'REST API & GitHub Actions / Fastlane ->')}
                   </a>
                   <a
                     href={routeHref({ page: 'docs', slug: 'security' })}
                     onClick={(e) => handleDocLink(e, { page: 'docs', slug: 'security' })}
-                    className="font-medium text-[var(--cobalt)] no-underline hover:underline"
+                    className="font-medium text-[var(--accent)] no-underline hover:underline"
                   >
                     {t('安全与 RBAC 模型 ->', 'Security & RBAC Model ->')}
                   </a>
@@ -674,7 +673,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 <a
                   href={routeHref({ page: 'docs', slug: 'mcp' })}
                   onClick={(e) => handleDocLink(e, { page: 'docs', slug: 'mcp' })}
-                  className="text-xs font-medium text-[var(--cobalt)] no-underline hover:underline"
+                  className="text-xs font-medium text-[var(--accent)] no-underline hover:underline"
                 >
                   {t('完整 MCP 文档 ->', 'Full MCP docs ->')}
                 </a>

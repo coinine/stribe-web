@@ -195,7 +195,7 @@ export const SAMPLE_MCP_RESPONSE = `{
   "result": {
     "content": [{
       "type": "text",
-      "text": "{\\"download_page\\":\\"https://apps.example.com/d/acme?channel=beta\\",\\"short_url\\":\\"https://apps.example.com/s/acme\\",\\"platforms\\":{\\"android\\":\\"https://apps.example.com/dl/rel_a/package\\",\\"ios\\":\\"itms-services://?action=download-manifest&url=...\\",\\"harmony\\":\\"store://enterprise/manifest?url=...\\"}}"
+      "text": "{\\"download_page_url\\":\\"https://apps.example.com/d/acme?channel=beta\\",\\"platforms\\":{\\"android\\":\\"https://apps.example.com/dl/rel_a/package\\",\\"ios\\":\\"itms-services://?action=download-manifest&url=...\\",\\"harmony\\":\\"store://enterprise/manifest?url=...\\"}}"
     }]
   }
 }`;
@@ -208,8 +208,8 @@ export const WORKSPACE_CRATES: CrateSpec[] = [
       en: 'Domain models, RBAC Policy engine, OTA manifest renderers, and services',
     },
     internals: {
-      zh: 'App / Channel / Release / ShortLink、Argon2id、SHA-256、manifest.plist / manifest.json5',
-      en: 'App / Channel / Release / ShortLink, Argon2id, SHA-256, plist & json5 renderers',
+      zh: 'App / Channel / Release、Argon2id、SHA-256、manifest.plist / manifest.json5',
+      en: 'App / Channel / Release, Argon2id, SHA-256, plist & json5 renderers',
     },
     boundary: {
       zh: '零基础设施依赖，仅声明 Repository / ObjectStorage / PackageParser Trait（DIP）',
@@ -253,11 +253,11 @@ export const WORKSPACE_CRATES: CrateSpec[] = [
       en: 'SQLite WAL persistence layer and embedded schema migrations',
     },
     internals: {
-      zh: 'sqlx 运行时查询、PRAGMA journal_mode=WAL / foreign_keys=ON、9 张核心表与单次 JOIN 鉴权',
-      en: 'Runtime sqlx queries, WAL + foreign_keys pragmas, 9 core tables, single-JOIN auth lookups',
+      zh: 'sqlx 运行时查询、PRAGMA journal_mode=WAL / foreign_keys=ON、8 张核心表与单次 JOIN 鉴权',
+      en: 'Runtime sqlx queries, WAL + foreign_keys pragmas, 8 core tables, single-JOIN auth lookups',
     },
     boundary: {
-      zh: '按聚合拆分 repos/ 子模块（users / sessions / tokens / apps / channels / releases / short_links / audit）',
+      zh: '按聚合拆分 repos/ 子模块（users / sessions / tokens / apps / channels / releases / audit）',
       en: 'Split into focused repos/ submodules implementing stribe-core traits cleanly',
     },
   },
@@ -268,8 +268,8 @@ export const WORKSPACE_CRATES: CrateSpec[] = [
       en: 'Model Context Protocol (JSON-RPC 2.0) server',
     },
     internals: {
-      zh: '15 个只读/写入工具、3 个资源模板、2 个发布 Prompt，支持单条与 Batch 请求',
-      en: '15 tools, 3 resources, 2 release prompts; supports single and JSON-RPC batch calls',
+      zh: '12 个只读/写入工具、3 个资源模板、2 个发布 Prompt，支持单条与 Batch 请求',
+      en: '12 tools, 3 resources, 2 release prompts; supports single and JSON-RPC batch calls',
     },
     boundary: {
       zh: '复用统一 Policy::can_use_mcp 与 Token Scope 校验，兼容 Streamable HTTP 与 stdio',
@@ -283,8 +283,8 @@ export const WORKSPACE_CRATES: CrateSpec[] = [
       en: 'Axum HTTP server, CLI entrypoint, and rust-embed console assets',
     },
     internals: {
-      zh: 'REST API v1、CSRF Origin 校验、OpenAPI 3.1、/llms.txt、OG 标签注入、stribe serve / mcp',
-      en: 'REST API v1, CSRF Origin check, OpenAPI 3.1, /llms.txt, OG tag injection, CLI subcommands',
+      zh: 'REST API v1、子路径 <base> 注入、CSRF Origin 校验、OpenAPI 3.1、/llms.txt、OG 标签注入',
+      en: 'REST API v1, subpath <base> injection, CSRF check, OpenAPI 3.1, /llms.txt, OG tags',
     },
     boundary: {
       zh: '唯一组合根（Composition Root），将后端服务与前端 SPA 打包为单一可执行文件',
@@ -418,10 +418,10 @@ export const LLMS_TXT_PREVIEW = `# Stribe — Internal App Distribution Platform
 - Health: GET /healthz | Readiness: GET /readyz
 
 ## Core REST Endpoints
-- POST /api/v1/apps/:slug/releases   (multipart/form-data: file, channel?, changelog?)
-- GET  /api/v1/apps/:slug/releases   (?channel=&platform=&limit=&offset=)
-- POST /api/v1/short-links           (target_type: app | channel | release)
-- GET  /ota/ios/:id/manifest.plist   (iOS itms-services:// XML manifest)
+- POST /api/v1/apps/:slug/releases     (multipart/form-data: file, channel?, changelog?)
+- GET  /api/v1/apps/:slug/releases     (?channel=&platform=&limit=&offset=)
+- GET  /api/v1/public/apps/:slug       (?channel=&platform=&release=)
+- GET  /ota/ios/:id/manifest.plist     (iOS itms-services:// XML manifest)
 - GET  /ota/harmony/:id/manifest.json5 (HarmonyOS NEXT enterprise manifest)`;
 
 export const MCP_TOOLS_LIST: Array<{ name: string; scope: string; desc: BilingualText }> = [
@@ -433,17 +433,17 @@ export const MCP_TOOLS_LIST: Array<{ name: string; scope: string; desc: Bilingua
   {
     name: 'list_apps',
     scope: 'apps:read',
-    desc: { zh: '列出当前凭证可访问的应用、各端最新构建与主短链', en: 'List accessible apps with latest tri-platform summaries & short links' },
+    desc: { zh: '列出当前凭证可访问的应用、各端最新构建与下载页地址', en: 'List accessible apps with latest tri-platform summaries & download URLs' },
   },
   {
     name: 'get_app',
     scope: 'apps:read',
-    desc: { zh: '读取单个应用详情、渠道、三端最新版本与短链列表', en: 'Inspect app metadata, channels, latest builds, and short links' },
+    desc: { zh: '读取单个应用详情、渠道与三端最新版本', en: 'Inspect app metadata, channels, and latest builds' },
   },
   {
     name: 'create_app',
     scope: 'apps:write',
-    desc: { zh: '创建新应用并自动初始化默认渠道与短链接', en: 'Create an app with default channels and primary short link' },
+    desc: { zh: '创建新应用并自动初始化默认 release / beta 渠道', en: 'Create an app with default release & beta channels' },
   },
   {
     name: 'update_app',
@@ -483,21 +483,6 @@ export const MCP_TOOLS_LIST: Array<{ name: string; scope: string; desc: Bilingua
   {
     name: 'get_install_links',
     scope: 'releases:read',
-    desc: { zh: '单次调用返回下载页、短链及三端最新安装链接', en: 'Return download page, short URL, and latest Android/iOS/HarmonyOS install links' },
-  },
-  {
-    name: 'list_short_links',
-    scope: 'apps:read',
-    desc: { zh: '查询全局或指定应用的 /s/{code} 短链接与点击量', en: 'List /s/{code} short links and click counts' },
-  },
-  {
-    name: 'create_short_link',
-    scope: 'shortlinks:write',
-    desc: { zh: '创建指向应用/渠道/固定版本或指定平台的短链接', en: 'Create short links targeting an app, channel, release, or platform' },
-  },
-  {
-    name: 'toggle_short_link',
-    scope: 'shortlinks:write',
-    desc: { zh: '启用或停用已有的分发短链接', en: 'Activate or deactivate an existing short link' },
+    desc: { zh: '单次调用返回 /d/{slug} 下载页及三端最新安装链接', en: 'Return /d/{slug} download page and latest Android/iOS/HarmonyOS install links' },
   },
 ];

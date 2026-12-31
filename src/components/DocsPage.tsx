@@ -75,7 +75,7 @@ export function DocsPage({ slug, onNavigate }: DocsPageProps) {
             className={`my-5 max-w-[72ch] rounded-lg border p-4 text-sm leading-relaxed ${
               block.tone === 'warning'
                 ? 'border-[var(--brand-border)] bg-[var(--brand-tint)]'
-                : 'border-[var(--cobalt-border)] bg-[var(--cobalt-tint)]'
+                : 'border-[var(--accent-border)] bg-[var(--accent-tint)]'
             }`}
           >
             <div className="flex items-start gap-2.5">
@@ -86,7 +86,7 @@ export function DocsPage({ slug, onNavigate }: DocsPageProps) {
                 />
               ) : (
                 <Info
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cobalt)]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
                   aria-hidden="true"
                 />
               )}
@@ -243,7 +243,7 @@ export function DocsPage({ slug, onNavigate }: DocsPageProps) {
                     onClick={(e) =>
                       handleNavClick(e, { page: 'docs', slug: page.slug, anchor: h.id })
                     }
-                    className="block text-xs leading-snug text-[var(--ink-secondary)] no-underline hover:text-[var(--cobalt)]"
+                    className="block text-xs leading-snug text-[var(--ink-secondary)] no-underline hover:text-[var(--accent)]"
                   >
                     {t(h.zh, h.en)}
                   </a>

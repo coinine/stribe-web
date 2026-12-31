@@ -13,7 +13,7 @@ import { AndroidGlyph, AppleGlyph, HarmonyGlyph, SpecimenQrSvg } from './Icons';
 import { Tabs, type TabItem } from './Tabs';
 
 type InspectorTab = 'download' | 'ios-plist' | 'harmony-json5' | 'mcp';
-type McpSampleId = 'get_install_links' | 'list_apps' | 'create_short_link';
+type McpSampleId = 'get_install_links' | 'list_apps' | 'get_release';
 
 const MCP_SAMPLES: Record<McpSampleId, { req: string; res: string }> = {
   get_install_links: {
@@ -37,12 +37,12 @@ Content-Type: application/json
   "result": {
     "content": [{
       "type": "text",
-      "text": "{\\"apps\\":[{\\"slug\\":\\"acme\\",\\"primary_short_code\\":\\"acme\\",\\"latest\\":[\\"android:2.4.1\\",\\"ios:2.4.1\\",\\"harmony:2.4.1\\"]}]}"
+      "text": "{\\"apps\\":[{\\"slug\\":\\"acme\\",\\"download_page_url\\":\\"https://apps.example.com/d/acme\\",\\"latest\\":[\\"android:2.4.1\\",\\"ios:2.4.1\\",\\"harmony:2.4.1\\"]}]}"
     }]
   }
 }`,
   },
-  create_short_link: {
+  get_release: {
     req: `POST /mcp HTTP/1.1
 Authorization: Bearer stb_live_...
 Content-Type: application/json
@@ -52,8 +52,8 @@ Content-Type: application/json
   "id": 19,
   "method": "tools/call",
   "params": {
-    "name": "create_short_link",
-    "arguments": { "app_slug": "acme", "code": "acme-hm", "target_type": "channel", "channel_slug": "beta", "platform_filter": "harmony" }
+    "name": "get_release",
+    "arguments": { "release_id": "rel_01j9..." }
   }
 }`,
     res: `{
@@ -62,7 +62,7 @@ Content-Type: application/json
   "result": {
     "content": [{
       "type": "text",
-      "text": "{\\"url\\":\\"https://apps.example.com/s/acme-hm\\",\\"platform_filter\\":\\"harmony\\",\\"is_active\\":true}"
+      "text": "{\\"platform\\":\\"harmony\\",\\"version_name\\":\\"2.4.1\\",\\"harmony_ota_url\\":\\"store://enterprise/manifest?url=...\\"}"
     }]
   }
 }`,
@@ -98,7 +98,7 @@ export function HeroInspector() {
   const tabItems: TabItem<InspectorTab>[] = [
     {
       id: 'download',
-      label: t('下载页 /s/acme', 'Download /s/acme'),
+      label: t('下载页 /d/acme', 'Download /d/acme'),
       content: (
         <div className="inspector-frame p-4 sm:p-5">
           {/* App Header + Platform Switcher */}
@@ -117,7 +117,7 @@ export function HeroInspector() {
                   </span>
                 </div>
                 <p className="m-0 font-mono text-xs text-[var(--ink-muted)]">
-                  https://apps.example.com/s/acme
+                  https://apps.example.com/d/acme
                 </p>
               </div>
             </div>
@@ -188,7 +188,7 @@ export function HeroInspector() {
             <div className="flex flex-row items-center gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-2.5 sm:flex-col sm:justify-center sm:text-center">
               <SpecimenQrSvg
                 className="h-20 w-20 shrink-0 rounded border border-[var(--border-subtle)] sm:h-24 sm:w-24"
-                label={t('示例二维码 /s/acme', 'Specimen QR code for /s/acme')}
+                label={t('示例二维码 /d/acme', 'Specimen QR code for /d/acme')}
               />
               <span className="text-[11px] leading-tight text-[var(--ink-muted)]">
                 {t('客户端本地 SVG 二维码，零外链依赖', 'Client-side SVG QR, zero external CDN')}
@@ -233,7 +233,7 @@ export function HeroInspector() {
         <div className="inspector-frame p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
             <span className="inline-flex items-center gap-1.5 font-mono">
-              <ShieldCheck className="h-3.5 w-3.5 text-[var(--cobalt)]" aria-hidden="true" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               GET /ota/ios/:release_id/manifest.plist
             </span>
             <span className="font-mono text-[11px] text-[var(--ink-muted)]">
@@ -256,7 +256,7 @@ export function HeroInspector() {
         <div className="inspector-frame p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
             <span className="inline-flex items-center gap-1.5 font-mono">
-              <ExternalLink className="h-3.5 w-3.5 text-[var(--cobalt)]" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               GET /ota/harmony/:release_id/manifest.json5
             </span>
             <span className="font-mono text-[11px] text-[var(--ink-muted)]">
@@ -283,7 +283,7 @@ export function HeroInspector() {
               role="group"
               aria-label={t('选择 MCP 工具调用示例', 'Select MCP tool call example')}
             >
-              {(['get_install_links', 'list_apps', 'create_short_link'] as const).map((tool) => {
+              {(['get_install_links', 'list_apps', 'get_release'] as const).map((tool) => {
                 const active = tool === mcpSample;
                 return (
                   <button
@@ -293,7 +293,7 @@ export function HeroInspector() {
                     onClick={() => setMcpSample(tool)}
                     className={`cursor-pointer rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
                       active
-                        ? 'border-[var(--cobalt-border)] bg-[var(--cobalt-tint)] text-[var(--cobalt)]'
+                        ? 'border-[var(--accent-border)] bg-[var(--accent-tint)] text-[var(--accent)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
